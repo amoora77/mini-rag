@@ -1,0 +1,106 @@
+Software Architecture Patterns
+
+Software architecture defines the high-level structure of a software system. It establishes the fundamental organization and helps manage complexity, scalability, and maintainability.
+
+Monolithic Architecture
+
+A monolithic architecture means the entire application is built as a single, unified unit. All components - UI, business logic, and data access - are tightly coupled and deployed together.
+
+Advantages:
+- Simpler to develop initially
+- Easier to test end-to-end
+- Straightforward deployment
+- Better performance (no network overhead between components)
+
+Disadvantages:
+- Becomes harder to maintain as it grows
+- Scaling requires duplicating the entire application
+- Technology stack is locked in
+- Longer deployment cycles
+
+Microservices Architecture
+
+Microservices break an application into small, independent services that communicate via APIs. Each service handles a specific business capability and can be developed, deployed, and scaled independently.
+
+Benefits:
+- Independent deployment and scaling
+- Technology diversity (each service can use different stack)
+- Better fault isolation
+- Easier to understand and modify individual services
+- Supports parallel development by multiple teams
+
+Challenges:
+- Increased operational complexity
+- Network latency and reliability issues
+- Data consistency across services
+- More complex testing and debugging
+- Requires mature DevOps practices
+
+Event-Driven Architecture
+
+Event-driven architecture (EDA) uses events to trigger and communicate between decoupled services. Components produce events when their state changes, and other components subscribe to these events.
+
+Key concepts:
+- Event producers: Generate events
+- Event consumers: React to events
+- Event bus/broker: Mediates event distribution (e.g., Kafka, RabbitMQ)
+
+EDA enables loose coupling, scalability, and real-time processing but adds complexity in debugging and ensuring consistency.
+
+Layered Architecture
+
+Layered architecture organizes code into horizontal layers, each with specific responsibilities:
+
+- Presentation Layer: UI and user interaction
+- Business Logic Layer: Core application logic and rules
+- Data Access Layer: Database operations
+- Database Layer: Actual data storage
+
+Each layer only interacts with adjacent layers, promoting separation of concerns.
+
+Hexagonal Architecture (Ports and Adapters)
+
+Also called "ports and adapters," this pattern isolates the core business logic from external concerns. The application core defines ports (interfaces), and adapters implement these interfaces for specific technologies.
+
+This makes the core independent of frameworks, databases, or UI, enabling easier testing and technology changes.
+
+CQRS (Command Query Responsibility Segregation)
+
+CQRS separates read and write operations into different models. Commands change state, queries return data, and they use different data models optimized for their purpose.
+
+Benefits:
+- Optimized read and write models
+- Better scalability (can scale reads and writes independently)
+- Improved security (clearer separation of capabilities)
+
+Often combined with event sourcing, where state changes are stored as events rather than current state.
+
+Serverless Architecture
+
+Serverless doesn't mean no servers - it means developers don't manage servers. Cloud providers handle infrastructure, automatically scaling based on demand.
+
+Functions-as-a-Service (FaaS) like AWS Lambda, Azure Functions, or Google Cloud Functions run code in response to events, charging only for actual execution time.
+
+Advantages:
+- No server management
+- Automatic scaling
+- Pay-per-use pricing
+- Focus on business logic
+
+Limitations:
+- Cold start latency
+- Vendor lock-in
+- Limited execution time
+- Debugging challenges
+
+Choosing the Right Architecture
+
+The best architecture depends on:
+- Team size and expertise
+- Performance requirements
+- Scalability needs
+- Budget constraints
+- Time to market
+- Maintenance capabilities
+
+Start simple and evolve. Premature optimization and over-engineering lead to unnecessary complexity. Choose patterns that solve actual problems you have, not problems you might have someday.
